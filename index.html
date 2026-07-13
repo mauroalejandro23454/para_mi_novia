@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Para Ti ❤️</title>
+    <link rel="icon" href="https://fav.farm/💕" />
+    <style>
+        :root {
+            --bg-color: #ffe6eb;
+            --primary-color: #d63384;
+            --text-color: #4a1525;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            background-color: var(--bg-color);
+            font-family: 'Arial', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+            background-image: radial-gradient(#ffb3c6 20%, transparent 20%), radial-gradient(#ffb3c6 20%, transparent 20%);
+            background-size: 20px 20px;
+            background-position: 0 0, 10px 10px;
+        }
+
+        .screen {
+            position: absolute;
+            width: 90%;
+            max-width: 400px;
+            height: 600px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.5s ease-in-out;
+            padding: 20px;
+            box-sizing: border-box;
+        }
+
+        /* Pantalla 1: Clave y Corazón */
+        #screen-auth {
+            z-index: 2;
+        }
+
+        .title {
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            margin-bottom: 30px;
+            font-family: 'Georgia', serif;
+            font-style: italic;
+            text-align: center;
+        }
+
+        /* Input de la clave */
+        .pin-input {
+            width: 140px;
+            padding: 10px;
+            font-size: 1.5rem;
+            text-align: center;
+            letter-spacing: 5px;
+            border: 2px solid var(--bg-color);
+            border-radius: 10px;
+            outline: none;
+            color: var(--text-color);
+            margin-bottom: 25px;
+            transition: border-color 0.3s;
+        }
+
+        .pin-input:focus {
+            border-color: var(--primary-color);
+        }
+
+        .heart-btn {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            border: 4px solid var(--primary-color);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            cursor: pointer;
+            background: none;
+            outline: none;
+            transition: transform 0.2s, background-color 0.3s;
+        }
+
+        .heart-btn:active {
+            transform: scale(0.95);
+        }
+
+        .heart-icon {
+            font-size: 50px;
+            color: var(--primary-color);
+            /* Animación de latido sutil */
+            animation: heartbeat 1.5s infinite;
+        }
+
+        @keyframes heartbeat {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        .status-text {
+            margin-top: 25px;
+            color: #888;
+            font-size: 0.9rem;
+            text-align: center;
+            height: 20px;
+        }
+
+        .error-text {
+            color: #dc3545 !important;
+            font-weight: bold;
+        }
+
+        /* Pantalla 2: Sobre y Carta */
+        #screen-letter {
+            opacity: 0;
+            transform: scale(0.9);
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        #screen-letter.active {
+            opacity: 1;
+            transform: scale(1);
+            z-index: 3;
+            pointer-events: auto;
+        }
+
+        .envelope-wrapper {
+            position: relative;
+            cursor: pointer;
+            width: 250px;
+            height: 180px;
+            background-color: #f5f5f5;
+            box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            border-bottom-left-radius: 10px;
+            border-bottom-right-radius: 10px;
+        }
+
+        .heart-lock {
+            font-size: 40px;
+            color: var(--primary-color);
+            z-index: 10;
+        }
+
+        /* Ventana de la carta */
+        .card-modal {
+            display: none;
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 85%;
+            background: #fffdf9;
+            border: 2px solid var(--bg-color);
+            border-radius: 15px;
+            padding: 25px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.2);
+            z-index: 20;
+            max-height: 80%;
+            overflow-y: auto;
+        }
+
+        .card-modal h2 {
+            color: var(--primary-color);
+            text-align: center;
+            margin-top: 0;
+            font-family: 'Georgia', serif;
+        }
+
+        .card-modal p {
+            color: var(--text-color);
+            line-height: 1.6;
+            font-size: 1rem;
+            text-align: justify;
+            white-space: pre-line;
+        }
+
+        .close-btn {
+            display: block;
+            margin: 20px auto 0;
+            background: var(--primary-color);
+            color: white;
+            border: none;
+            padding: 8px 20px;
+            border-radius: 20px;
+            cursor: pointer;
+        }
+
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+
+    <!-- PANTALLA 1: ACCESO POR CLAVE -->
+    <div class="screen" id="screen-auth">
+        <div class="title">Para ti - Te Amo</div>
+        
+        <!-- Campo para ingresar la fecha -->
+        <input type="password" id="pin-input" class="pin-input" maxlength="4" placeholder="••••" inputmode="numeric">
+        
+        <button class="heart-btn" id="heart-btn">
+            <span class="heart-icon">❤️</span>
+        </button>
+        <div class="status-text" id="status-text">Ingresá nuestra fecha especial</div>
+    </div>
+
+    <!-- PANTALLA 2: EL SOBRE DE ANIVERSARIO -->
+    <div class="screen" id="screen-letter">
+        <div class="title" style="font-size: 2rem; margin-bottom: 20px;">Feliz Aniversario</div>
+        <p style="color: #888; margin-bottom: 40px;">Junio de 2026</p>
+        
+        <div class="envelope-wrapper" id="envelope">
+            <div class="heart-lock">❤️</div>
+        </div>
+        <div class="status-text" style="margin-top: 30px;">Toca el corazón para abrir tu sorpresa</div>
+    </div>
+
+    <!-- CARTA OCULTA (MODAL) -->
+    <div class="card-modal" id="card-message">
+        <h2>Mi Amor, mi bri, mi chuli</h2>
+        <p>Si estás leyendo esto, es porque Dios me regalo un dia mas a tu lado. Gracias por ser mi novia, me haces la persona mas feliz del mundo.
+        Gracias por las mañanas, las tardes y las noches a tu lado, gracias por el tiempo y gracias por amarme de la manera en la que me amas.
+        Seis años ya a tu lado, seis años de los que quisiera mil años mas y no serian suficientes para mi. Te amo eternamente no dudes nunca que sos vos el amor de mi vida.
+        Ni en un millon de palabras podria describir cuanto te amo.
+        Te dejo un poema..
+        te quiero cuando el dia nace y aun tienes sueño, te quero cuando la tarde muere en tus ojos lentos, te quiero en la distancia, aunque no estes conmigo,
+         te quiero encada paso, en cada suspiro.
+        te quiero en el silencio de la noche callada, cuando la luna teje sombras en mi ventana, te quiero en la risa, te quiero en el llanto,
+        te quiero en mis brazos, te quiero en mi canto
+    
+
+        — Siempre tuyo. ❤️</p>
+        <button class="close-btn" id="close-card">Cerrar</button>
+    </div>
+
+    <script>
+        // 🛠️ CONFIGURACIÓN: Cambiá el '1307' por el día y mes de tu aniversario (Ej: 13 de Julio = 1307)
+        const CLAVE_CORRECTA = "0607"; 
+
+        const heartBtn = document.getElementById('heart-btn');
+        const pinInput = document.getElementById('pin-input');
+        const statusText = document.getElementById('status-text');
+        const screen1 = document.getElementById('screen-auth');
+        const screen2 = document.getElementById('screen-letter');
+        const envelope = document.getElementById('envelope');
+        const cardMessage = document.getElementById('card-message');
+        const closeCard = document.getElementById('close-card');
+
+        function verificarClave() {
+            const valorIngresado = pinInput.value;
+
+            if (valorIngresado === CLAVE_CORRECTA) {
+                statusText.classList.remove('error-text');
+                statusText.innerText = "¡Clave correcta! Entrando...";
+                
+                setTimeout(() => {
+                    screen1.classList.add('hidden');
+                    screen2.classList.add('active');
+                }, 800);
+            } else {
+                statusText.classList.add('error-text');
+                statusText.innerText = "Clave incorrecta 💔 Intentá de nuevo";
+                pinInput.value = ""; // Limpia el campo
+                pinInput.focus();
+            }
+        }
+
+        // Evento al hacer clic en el corazón
+        heartBtn.addEventListener('click', verificarClave);
+
+        // También funciona si presiona "Enter" en el teclado después de escribir la clave
+        pinInput.addEventListener('keypress', (e) => {
+            if (e.key === 'Enter') {
+                verificarClave();
+            }
+        });
+
+        // Abrir la carta
+        envelope.addEventListener('click', () => {
+            cardMessage.style.display = 'block';
+        });
+
+        // Cerrar la carta
+        closeCard.addEventListener('click', () => {
+            cardMessage.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
